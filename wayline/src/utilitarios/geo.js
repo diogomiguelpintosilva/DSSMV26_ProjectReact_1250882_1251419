@@ -4,6 +4,8 @@
     function emRadianos(graus) {
         return (graus * Math.PI) / 180;
     }
+
+
     // Distância em metros entre dois pontos (fórmula de Haversine).
     export function distanciaEntre(a, b) {
         const dLat = emRadianos(b.latitude - a.latitude);
@@ -15,6 +17,8 @@
             Math.sin(dLon / 2) ** 2;
         return 2 * RAIO_TERRA_METROS * Math.asin(Math.sqrt(h));
     }
+
+
     // Soma das distâncias entre pontos consecutivos (comprimento do percurso).
     export function distanciaTotal(pontos) {
         let total = 0;
@@ -23,6 +27,8 @@
         }
         return total;
     }
+
+
     // Devolve a rota com pontos intermédios, para que dois pontos seguidos
     // nunca estejam a mais de "passo" metros um do outro (por defeito 10 m).
     export function encherRota(pontos, passo = 10) {
@@ -42,4 +48,17 @@
             resultado.push(fim);
         }
         return resultado;
+    }
+
+
+    // Distância em metros da posição ao ponto da rota que está mais perto.
+    // Se a rota estiver vazia devolve Infinity.
+    // Usar com a rota já "cheia" (encherRota) para o resultado ser fiável.
+    export function distanciaAoPontoMaisProximo(posicao, rota) {
+        let menor = Infinity;
+        for (const ponto of rota) {
+            const d = distanciaEntre(posicao, ponto);
+            if (d < menor) menor = d;
+        }
+        return menor;
     }
