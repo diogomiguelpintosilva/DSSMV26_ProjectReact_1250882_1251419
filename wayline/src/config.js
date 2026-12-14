@@ -29,7 +29,7 @@ export const URL_FIRESTORE =
 
 
 // Roteamento a pé pelas ruas (as coordenadas vão no formato longitude,latitude).
-export const URL_OSRM = 'https://routing.openstreetmap.de/routed￾foot/route/v1/driving/';
+export const URL_OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/';
 
 
 
