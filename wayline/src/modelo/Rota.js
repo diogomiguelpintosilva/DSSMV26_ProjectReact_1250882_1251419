@@ -1,7 +1,6 @@
 import PontoGPS from './PontoGPS';
 
 export const Modo = {
-  PREDEFINIDA: 'PREDEFINIDA',
   CRIADA: 'CRIADA',
   LIVRE: 'LIVRE',
 };
