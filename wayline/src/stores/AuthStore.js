@@ -35,6 +35,13 @@ class AuthStore extends Store {
             case ActionTypes.LOGIN_ERRO:
                 this.estado = { ...this.estado, aCarregar: false, erro: action.mensagem };
                 break;
+            case ActionTypes.TOKEN_RENOVADO:
+                this.estado = {
+                    ...this.estado,
+                    idToken: action.idToken,
+                    refreshToken: action.refreshToken,
+                };
+                break;
             case ActionTypes.LOGOUT:
                 this.estado = ESTADO_INICIAL;
                 break;
