@@ -2,7 +2,6 @@ import { URL_FIRESTORE } from '../config';
 
 
 // Acesso ao Firestore pela API REST
-
 function erroHttp(codigo) {
     const e = new Error('O servidor devolveu o erro ' + codigo + '.');
     e.codigo = codigo;
