@@ -1,6 +1,7 @@
 import Foto from './Foto';
 import Video from './Video';
 import PontoGPS from './PontoGPS';
+import { comoEntrada, montarSequencia } from '../utilitarios/resumo';
 
 function doisDigitos(n) {
   return String(n).padStart(2, '0');
@@ -8,7 +9,7 @@ function doisDigitos(n) {
 
 export default class RegistoAtividade {
   constructor(id, nomeRota, modo, inicio, tempoMs, distanciaMetros, velocidadeMediaKmh,
-              numAvisos, numFotos, numVideos, percurso) {
+              numAvisos, numFotos, numVideos, percurso, multimedia = [], videoResumoMs = 0) {
     this.id = id;
     this.nomeRota = nomeRota;
     this.modo = modo;
@@ -20,11 +21,15 @@ export default class RegistoAtividade {
     this.numFotos = numFotos;
     this.numVideos = numVideos;
     this.percurso = percurso;
+    // fotos e vídeos guardados no Firebase: { tipo, caminho, instante, duracaoMs }
+    this.multimedia = multimedia;
+    this.videoResumoMs = videoResumoMs;
   }
 
   static de(atividade) {
     const numFotos = atividade.multimedia.filter((m) => m instanceof Foto).length;
     const numVideos = atividade.multimedia.filter((m) => m instanceof Video).length;
+    const multimedia = atividade.multimedia.map(comoEntrada);
     return new RegistoAtividade(
       'atv_' + atividade.dataHoraInicio,
       atividade.rota.nome,
@@ -36,7 +41,9 @@ export default class RegistoAtividade {
       atividade.avisos.length,
       numFotos,
       numVideos,
-      atividade.percurso
+      atividade.percurso,
+      multimedia,
+      montarSequencia(multimedia).totalMs
     );
   }
 
@@ -61,6 +68,8 @@ export default class RegistoAtividade {
       fotos: this.numFotos,
       videos: this.numVideos,
       percurso: this.percurso.map((p) => p.toJson()),
+      multimedia: this.multimedia,
+      videoResumoMs: this.videoResumoMs,
     };
   }
 
@@ -76,7 +85,9 @@ export default class RegistoAtividade {
       obj.avisos ?? 0,
       obj.fotos ?? 0,
       obj.videos ?? 0,
-      (obj.percurso ?? []).map((p) => PontoGPS.fromJson(p))
+      (obj.percurso ?? []).map((p) => PontoGPS.fromJson(p)),
+      obj.multimedia ?? [],
+      obj.videoResumoMs ?? 0
     );
   }
 }

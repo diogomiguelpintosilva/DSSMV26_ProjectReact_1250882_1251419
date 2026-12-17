@@ -7,8 +7,8 @@ import { porRuas } from '../servicos/osrm';
 import { comSessao } from './sessaoActions';
 import { voltar } from './navActions';
 
-// Actions das rotas: CRUD no Firestore, escolha da rota
-// e planeamento no mapa com o OSRM
+// Actions das rotas: CRUD no Firestore (UC1, UC14, UC15), escolha da rota (UC3, UC4, UC5)
+// e planeamento no mapa com o OSRM (UC1).
 
 const COLECAO = 'rotas';
 export const MAXIMO_PONTOS = 25; // limite de pontos marcados numa rota (o OSRM não aceita mais)
@@ -17,8 +17,7 @@ function erro(mensagem) {
   dispatcher.dispatch({ tipo: ActionTypes.ROTAS_ERRO, mensagem });
 }
 
-
-// -- Read: rotas criadas pelo utilizador
+// ---------- Read: rotas criadas pelo utilizador ----------
 
 export async function carregarRotas() {
   dispatcher.dispatch({ tipo: ActionTypes.ROTAS_PEDIDO });
@@ -31,7 +30,7 @@ export async function carregarRotas() {
   }
 }
 
-// -- Update: renomear
+// ---------- Update: renomear ----------
 
 export async function renomearRota(id, nome) {
   const novoNome = nome.trim();
@@ -50,7 +49,7 @@ export async function renomearRota(id, nome) {
   }
 }
 
-// -- Delete: apagar
+// ---------- Delete: apagar ----------
 
 export async function apagarRota(id) {
   try {
@@ -61,7 +60,7 @@ export async function apagarRota(id) {
   }
 }
 
-// -- Escolher a rota para a atividade
+// ---------- Escolher a rota para a atividade ----------
 
 export function escolherRota(rota) {
   dispatcher.dispatch({ tipo: ActionTypes.ROTA_ESCOLHIDA, rota });
@@ -71,7 +70,7 @@ export function escolherModoLivre() {
   escolherRota(new Rota('livre', 'Modo livre', Modo.LIVRE));
 }
 
-//  -- Planear uma rota no mapa
+// ---------- Planear uma rota no mapa ----------
 
 export function limparPlaneamento() {
   dispatcher.dispatch({ tipo: ActionTypes.PLANEAMENTO_LIMPO });
@@ -107,7 +106,7 @@ async function calcularPercurso() {
   }
 }
 
-// -- Create: guardar a rota planeada
+// ---------- Create: guardar a rota planeada ----------
 
 export async function guardarRotaPlaneada(nome) {
   const { percurso } = RotasStore.getState().planeamento;
@@ -122,46 +121,11 @@ export async function guardarRotaPlaneada(nome) {
   const rota = Rota.criada(nome.trim(), percurso);
   try {
     await comSessao((token, uid) =>
-        firestore.guardar(token, uid, COLECAO, rota.id, rota.toJson(), Date.now())
+      firestore.guardar(token, uid, COLECAO, rota.id, rota.toJson(), Date.now())
     );
     dispatcher.dispatch({ tipo: ActionTypes.ROTA_GUARDADA, rota });
     voltar();
   } catch (e) {
     erro(e.message);
-  }
-}
-
-// -- Create: guardar o percurso de uma atividade como rota
-
-// Escolhe "quantidade" pontos igualmente espaçados (o primeiro e o último ficam).
-function escolherPontos(pontos, quantidade) {
-  if (pontos.length <= quantidade) return pontos;
-  const passo = (pontos.length - 1) / (quantidade - 1);
-  const escolhidos = [];
-  for (let i = 0; i < quantidade; i++) escolhidos.push(pontos[Math.round(i * passo)]);
-  return escolhidos;
-}
-
-// Guarda o percurso feito numa atividade livre como uma rota nova
-// Como uma rota só pode ter 25 pontos, ficam só 25 pontos do percurso. Devolve true se guardou.
-export async function guardarPercursoComoRota(percurso, nome) {
-  if (!nome.trim()) {
-    erro('Indique um nome para a rota.');
-    return false;
-  }
-  if (percurso.length < 2) {
-    erro('O percurso é demasiado curto para ser guardado como rota.');
-    return false;
-  }
-  const rota = Rota.criada(nome.trim(), escolherPontos(percurso, MAXIMO_PONTOS));
-  try {
-    await comSessao((token, uid) =>
-        firestore.guardar(token, uid, COLECAO, rota.id, rota.toJson(), Date.now())
-    );
-    dispatcher.dispatch({ tipo: ActionTypes.ROTA_GUARDADA, rota });
-    return true;
-  } catch (e) {
-    erro(e.message);
-    return false;
   }
 }
