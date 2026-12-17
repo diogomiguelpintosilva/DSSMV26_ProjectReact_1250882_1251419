@@ -28,6 +28,12 @@ export const URL_FIRESTORE =
 
 
 
+// Firebase Storage (fotos e vídeos). O nome do bucket aparece no separador Storage da
+// consola do Firebase (gs://<nome>); se for diferente deste, é só alterar aqui.
+export const FIREBASE_STORAGE_BUCKET = FIREBASE_PROJECT_ID + '.firebasestorage.app';
+export const URL_STORAGE =
+    'https://firebasestorage.googleapis.com/v0/b/' + FIREBASE_STORAGE_BUCKET;
+
 // Roteamento a pé pelas ruas (as coordenadas vão no formato longitude,latitude).
 export const URL_OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/';
 
