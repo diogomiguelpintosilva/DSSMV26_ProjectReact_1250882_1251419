@@ -7,6 +7,10 @@ export const Ecras = {
     MENU: 'MENU',
     PLANEAR_ROTA: 'PLANEAR_ROTA',
     ESCOLHER_ROTA: 'ESCOLHER_ROTA',
+    ATIVIDADE: 'ATIVIDADE',
+    RESUMO: 'RESUMO',
+    HISTORICO: 'HISTORICO',
+    DETALHE: 'DETALHE',
 };
 
 
@@ -30,6 +34,9 @@ class NavStore extends Store {
             case ActionTypes.VOLTAR:
                 if (this.estado.pilha.length <= 1) return; // já está no primeiro ecrã
                 this.estado = estadoCom(this.estado.pilha.slice(0, -1));
+                break;
+            case ActionTypes.IR_PARA_MENU:
+                this.estado = estadoCom([Ecras.MENU]);
                 break;
             case ActionTypes.LOGOUT:
                 this.estado = estadoCom([Ecras.MENU]);

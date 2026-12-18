@@ -12,3 +12,8 @@ export function navegar(ecra) {
 export function voltar() {
     dispatcher.dispatch({ tipo: ActionTypes.VOLTAR });
 }
+
+// Volta direto ao menu, esquecendo os ecrãs pelo meio.
+export function irParaMenu() {
+    dispatcher.dispatch({ tipo: ActionTypes.IR_PARA_MENU });
+}

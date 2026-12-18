@@ -3,7 +3,8 @@ import { View, Text, Pressable, ScrollView, ActivityIndicator, Alert, StyleSheet
 import useStore from '../flux/useStore';
 import RotasStore from '../stores/RotasStore';
 import DialogoNomeRota from '../componentes/DialogoNomeRota';
-import { voltar } from '../actions/navActions';
+import { voltar, navegar } from '../actions/navActions';
+import { Ecras } from '../stores/NavStore';
 import {
     carregarRotas,
     escolherRota,
@@ -79,6 +80,13 @@ export default function EscolherRotaEcra() {
                 <Text style={estilos.escolha}>
                     {rotaEscolhida ? 'Escolhida: ' + rotaEscolhida.nome : 'Nenhuma rota escolhida'}
                 </Text>
+                <Pressable
+                    style={[estilos.botaoIniciar, !rotaEscolhida && estilos.botaoInativo]}
+                    disabled={!rotaEscolhida}
+                    onPress={() => navegar(Ecras.ATIVIDADE)}
+                >
+                    <Text style={estilos.textoIniciar}>Iniciar</Text>
+                </Pressable>
                 <Pressable onPress={voltar}>
                     <Text style={estilos.voltar}>Voltar ao menu</Text>
                 </Pressable>
@@ -123,4 +131,7 @@ const estilos = StyleSheet.create({
     rodape: { padding: 16, paddingBottom: 32, borderTopWidth: 1, borderTopColor: '#ddd' },
     escolha: { fontSize: 15, marginBottom: 8 },
     voltar: { color: '#1F3A5F', fontSize: 16 },
+    botaoIniciar: { backgroundColor: '#1F3A5F', borderRadius: 8, padding: 12, alignItems: 'center', marginBottom: 12 },
+    botaoInativo: { opacity: 0.4 },
+    textoIniciar: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
 });

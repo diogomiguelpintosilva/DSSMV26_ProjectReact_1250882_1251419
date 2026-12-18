@@ -15,7 +15,7 @@ import {
   INTERVALO_LEMBRETE_MS,
 } from '../config';
 
-// Actions da atividade (UC2, UC5, UC6, UC10, UC11): GPS, tempo, desvio e lembretes.
+// Actions da atividade: GPS, tempo, desvio e lembretes.
 // O que não é estado (GPS, temporizadores, rota "cheia") fica aqui, nestas variáveis.
 
 let vigia = null;        // subscrição do GPS (tem remove())
@@ -56,7 +56,7 @@ function aoReceberPosicao(posicao) {
   verificarDesvio(ponto);
 }
 
-// Desvio da rota (UC10): distância ao ponto mais próximo da rota. Avisa uma só vez
+// Desvio da rota: distância ao ponto mais próximo da rota. Avisa uma só vez
 // por saída; quando o utilizador volta à rota, fica pronto para avisar de novo.
 function verificarDesvio(ponto) {
   if (rotaCheia.length === 0) return; // modo livre: não há rota de referência
@@ -97,7 +97,7 @@ export async function iniciarAtividade() {
     dispatcher.dispatch({ tipo: ActionTypes.TEMPO_PASSOU, tempoMs: Date.now() - inicio });
   }, 1000);
 
-  // lembrete para tirar fotos e gravar vídeos (UC11)
+  // lembrete para tirar fotos e gravar vídeos
   lembretes = setInterval(() => {
     dispatcher.dispatch({
       tipo: ActionTypes.LEMBRETE_EMITIDO,
