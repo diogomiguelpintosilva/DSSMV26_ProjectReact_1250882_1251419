@@ -4,7 +4,7 @@ import useStore from '../flux/useStore';
 import AuthStore from '../stores/AuthStore';
 import { login, registar } from '../actions/authActions';
 
-// Ecrã de login e de criação de conta (UC0 e UC12).
+// Ecrã de login e de criação de conta.
 // Só mostra o estado da AuthStore e chama actions; não faz pedidos nem guarda a sessão.
 export default function LoginEcra() {
   const { erro, aCarregar } = useStore(AuthStore);

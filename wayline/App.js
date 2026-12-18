@@ -6,6 +6,10 @@ import LoginEcra from './src/ecras/LoginEcra';
 import MenuEcra from './src/ecras/MenuEcra';
 import PlanearRotaEcra from './src/ecras/PlanearRotaEcra';
 import EscolherRotaEcra from './src/ecras/EscolherRotaEcra';
+import AtividadeEcra from './src/ecras/AtividadeEcra';
+import ResumoEcra from './src/ecras/ResumoEcra';
+import HistoricoEcra from './src/ecras/HistoricoEcra';
+import DetalheAtividadeEcra from './src/ecras/DetalheAtividadeEcra';
 
 // Escolhe o ecrã a mostrar: sem sessão é o login; com sessão é o que a NavStore indicar.
 function EcraAtual() {
@@ -19,6 +23,14 @@ function EcraAtual() {
       return <PlanearRotaEcra />;
     case Ecras.ESCOLHER_ROTA:
       return <EscolherRotaEcra />;
+    case Ecras.ATIVIDADE:
+      return <AtividadeEcra />;
+    case Ecras.RESUMO:
+      return <ResumoEcra />;
+    case Ecras.HISTORICO:
+      return <HistoricoEcra />;
+    case Ecras.DETALHE:
+      return <DetalheAtividadeEcra />;
     default:
       return <MenuEcra />;
   }

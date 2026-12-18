@@ -1,5 +1,4 @@
-// Entrega cada action a todas as stores registadas.
-// Só existe um dispatcher em toda a aplicação (ver a última linha).
+// Entrega cada action a todas as stores registadas.ent
 export default class Dispatcher {
   constructor() {
     this.ouvintes = [];       // funções das stores registadas
