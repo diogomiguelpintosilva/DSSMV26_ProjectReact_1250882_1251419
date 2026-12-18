@@ -20,6 +20,9 @@ export default function MenuEcra() {
       <Pressable style={estilos.botao} onPress={() => navegar(Ecras.PLANEAR_ROTA)}>
         <Text style={estilos.textoBotao}>Planear rota</Text>
       </Pressable>
+      <Pressable style={estilos.botao} onPress={() => navegar(Ecras.HISTORICO)}>
+        <Text style={estilos.textoBotao}>Histórico</Text>
+      </Pressable>
       <Pressable style={estilos.sair} onPress={logout}>
         <Text style={estilos.textoSair}>Terminar sessão</Text>
       </Pressable>
